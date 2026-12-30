@@ -4,11 +4,17 @@
 // Swap for a booking link, 'tel:+1...' or 'mailto:...' when you have one.
 export const contact = { label: 'Talk to Martin', href: 'https://martingomez.dev' };
 
-// Made-up businesses for the demo.
+// Made-up businesses for the demo. Each key also picks its look:
+// colors and fonts in themes.css, artwork in components/Scenes.jsx.
 export const businesses = {
   spa: {
     chip: 'A spa',
     name: 'Linden Skin Studio',
+    headline: 'Skin, unhurried.',
+    line: 'Facials and lashes in a quiet room.',
+    services: ['Facials', 'Lash lifts', 'Waxing'],
+    hello: 'Hi, welcome to Linden. What’s your skin been up to?',
+    handoff: 'booking page',
     cta: 'See open times',
     questions: [
       {
@@ -28,6 +34,11 @@ export const businesses = {
   floors: {
     chip: 'Flooring',
     name: 'Oak & Main Floors',
+    headline: 'Good floors start underneath.',
+    line: 'Hardwood laid, sanded and finished.',
+    services: ['Install', 'Refinish', 'Repair'],
+    hello: 'Hey, Oak & Main here. What’s going on with your floors?',
+    handoff: 'quote form',
     cta: 'Request a quote',
     questions: [
       {
@@ -47,6 +58,11 @@ export const businesses = {
   salon: {
     chip: 'A salon',
     name: 'Marlowe Hair',
+    headline: 'Leave looking like you meant it.',
+    line: 'Cuts and color with a point of view.',
+    services: ['Cut', 'Color', 'Gloss'],
+    hello: 'Hey! Thinking about a change?',
+    handoff: 'booking page',
     cta: 'See open times',
     questions: [
       {

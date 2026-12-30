@@ -1,0 +1,112 @@
+/* Each demo business sets these. Copy a block to add another one. */
+.stage[data-theme='spa'] {
+  --bg: #D9E4DA; --fg: #1F3B32; --display-font: 'Marcellus', serif; --title: 72px; --title-lh: 1.02;
+  --panel: #F5F8F3; --head: #F5F8F3; --head-fg: #1F3B32;
+  --us: #E1EAE0; --us-fg: #1F3B32; --them: #24443A; --them-fg: #F5F8F3;
+  --cta: #24443A; --cta-fg: #F5F8F3; --soft: #51685D; --line: #C9D6CA;
+  --r-panel: 28px; --r-bubble: 20px; --r-button: 26px; --mark: #E7B08E; --mark-fg: #1F3B32;
+}
+.stage[data-theme='floors'] {
+  --bg: #2A1A10; --fg: #F6EADB; --display-font: 'Barlow Condensed', sans-serif; --title: 88px; --title-lh: 0.92;
+  --panel: #F6EADB; --head: #1B100A; --head-fg: #F6EADB;
+  --us: #FFF8EE; --us-fg: #2A1A10; --them: #2A1A10; --them-fg: #F6EADB;
+  --cta: #E0A356; --cta-fg: #1B100A; --soft: #6B5140; --line: #DCC7AE;
+  --r-panel: 0px; --r-bubble: 2px; --r-button: 0px; --mark: #E0A356; --mark-fg: #1B100A;
+}
+.stage[data-theme='salon'] {
+  --bg: #CBB8F2; --fg: #17101F; --display-font: 'Syne Variable', sans-serif; --title: 66px; --title-lh: 0.98;
+  --panel: #FBF8FF; --head: #17101F; --head-fg: #FBF8FF;
+  --us: #E9E0FB; --us-fg: #17101F; --them: #B83417; --them-fg: #FFFFFF;
+  --cta: #17101F; --cta-fg: #FBF8FF; --soft: #5D5170; --line: #DACDF5;
+  --r-panel: 20px; --r-bubble: 24px; --r-button: 30px; --mark: #F2784B; --mark-fg: #17101F;
+}
+
+/* Phone: just the chat, dressed in the theme */
+.stage { color: var(--fg); min-width: 0; }
+.site { display: none; }
+
+.chat {
+  display: flex; flex-direction: column; height: min(600px, 84svh); min-width: 0; overflow: hidden;
+  background: var(--panel); border-radius: var(--r-panel); box-shadow: 0 0 0 1px var(--line);
+  transition: border-radius 0.4s, background-color 0.4s;
+}
+.chat h3, .chat h4, .site-name, .site h3 { font-family: var(--display-font); font-weight: 600; }
+.stage[data-theme='spa'] :is(h3, h4, .site-name, .monogram) { font-weight: 400; }
+.stage[data-theme='floors'] :is(h3, h4, .site-name) { text-transform: uppercase; }
+.stage .muted { color: var(--soft); }
+.stage :focus-visible { outline-color: var(--cta); }
+
+.chat-head {
+  display: flex; align-items: center; gap: 12px; padding: 16px 18px;
+  background: var(--head); color: var(--head-fg); border-bottom: 1px solid var(--line);
+}
+.monogram {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: var(--r-button); background: var(--mark); color: var(--mark-fg);
+  font: 600 24px/1 var(--display-font);
+}
+.chat-head h3 { font-size: 22px; line-height: 1.15; }
+.powered { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.powered svg { width: 17px; flex: none; }
+
+.log {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.log > * { flex: none; }
+.log:focus-visible { outline-offset: -3px; }
+.bubble { max-width: 86%; padding: 12px 16px; border-radius: var(--r-bubble); font-size: 16px; animation: arrive 0.3s ease-out; }
+.bubble.us { align-self: flex-start; background: var(--us); color: var(--us-fg); }
+.bubble.them { align-self: flex-end; background: var(--them); color: var(--them-fg); }
+
+.pick { width: min(300px, 100%); padding: 16px; background: var(--us); color: var(--us-fg); border-radius: var(--r-bubble); animation: arrive 0.3s ease-out; }
+.pick h4 { font-size: 24px; line-height: 1.15; }
+.pick .button { width: 100%; min-height: 46px; margin-top: 12px; font-size: 16px; }
+.stage .button { background: var(--cta); color: var(--cta-fg); border-radius: var(--r-button); }
+.stage .button:hover { filter: brightness(1.15); }
+
+.ask { display: grid; gap: 10px; padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+.stage .chip { border-color: var(--them); color: var(--them); border-radius: var(--r-button); }
+.stage .chip:hover:not(:disabled) { background: var(--them); color: var(--them-fg); }
+
+/* Desktop: the whole mini site, with the chat sitting on it */
+@media (min-width: 1000px) {
+  .stage {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(350px, 34%, 410px); padding: 28px;
+    container-type: inline-size;
+    height: clamp(540px, 100svh - 262px, 800px); overflow: hidden;
+    background: var(--bg); border-radius: var(--r-panel); transition: background-color 0.5s, border-radius 0.4s;
+  }
+  .site { display: block; position: static; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .site-copy { position: relative; height: 100%; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .site-name { font-size: 26px; }
+  .site h3 { font-size: min(var(--title), 6.3cqw); line-height: var(--title-lh); max-width: 6.6em; letter-spacing: -0.01em; text-wrap: balance; }
+  .site p { margin-top: 18px; font-size: 19px; max-width: 20ch; }
+  .site ul { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; font-size: 17px; font-weight: 600; }
+  .chat { position: relative; height: 100%; box-shadow: 0 18px 50px rgb(0 0 0 / 0.22); }
+}
+
+.ripples ellipse { stroke: #8FAA9A; stroke-width: 2; }
+
+/* When the panel is narrow, slide the stones out from behind the chat */
+@container (max-width: 1300px) { .water { transform: translateX(-90px); } }
+@container (max-width: 900px) { .water { transform: translateX(-130px); } }
+
+@media (min-width: 1280px) {
+  .stage { height: clamp(560px, 100svh - 128px, 780px); }
+}
+
+/* Motion: everything ends in its drawn position, so nothing is lost with motion off */
+@media (prefers-reduced-motion: no-preference) {
+  .ripples ellipse { transform-box: fill-box; transform-origin: center; animation: ripple 1.4s calc(var(--i) * 90ms) ease-out backwards; }
+  .stones { animation: arrive 0.9s ease-out; }
+  .plank { animation: lay 0.35s calc(var(--wait) * 1.1s) ease-out backwards; }
+  .strand { stroke-dasharray: 1.1; animation: draw 1.3s calc(var(--i) * 28ms) ease-in-out backwards; }
+}
+[data-seen='false'] .scene * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .bubble, .pick { animation: none; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ripple { from { opacity: 0; transform: scale(0.3); } }
+@keyframes lay { from { opacity: 0; transform: translateX(40px); } }
+@keyframes draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }

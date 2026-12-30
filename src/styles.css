@@ -44,9 +44,9 @@ button { font: inherit; cursor: pointer; }
 .poster-rose { position: absolute; left: 24vw; top: -16vw; width: 95vw; max-width: none; }
 .poster .button { position: relative; }
 
-/* Chat */
-.talk { padding: 72px var(--pad); display: grid; gap: 36px; background: var(--paper); }
-.talk-intro p { margin: 16px 0 24px; max-width: 34ch; }
+/* Demo section. The chat's own look lives in themes.css */
+.talk { padding: 72px var(--pad); display: grid; gap: 32px; background: var(--paper); }
+.talk-intro p { margin: 16px 0 24px; max-width: 40ch; }
 .tabs, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   min-height: 44px; padding: 0 16px; border: 1.5px solid var(--rose); border-radius: 22px;
@@ -54,23 +54,6 @@ button { font: inherit; cursor: pointer; }
 }
 .chip:hover:not(:disabled), .chip[aria-pressed='true'] { background: var(--rose); color: var(--paper); }
 .chip:disabled { opacity: 0.5; cursor: default; }
-
-.chat {
-  display: flex; flex-direction: column; min-width: 0; height: min(640px, 86svh);
-  background: var(--cream); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
-}
-.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--rule); }
-.chat-head svg { width: 44px; flex: none; }
-.chat-head h3 { font-size: 21px; line-height: 1.2; }
-.log { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.log:focus-visible { outline-offset: -3px; }
-.bubble { max-width: 84%; padding: 12px 16px; border-radius: 14px; font-size: 16px; }
-.bubble.us { align-self: flex-start; background: var(--paper); }
-.bubble.them { align-self: flex-end; background: var(--ink); color: var(--cream); }
-.pick { width: min(280px, 100%); padding: 16px; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; }
-.pick h4 { font-size: 22px; line-height: 1.2; }
-.pick .button { width: 100%; min-height: 46px; margin-top: 12px; font-size: 16px; }
-.ask { display: grid; gap: 10px; padding: 14px 18px 18px; border-top: 1px solid var(--rule); }
 
 /* Close */
 .close { padding: 88px var(--pad); background: var(--rose); color: var(--cream); display: grid; gap: 20px; justify-items: start; }
@@ -86,8 +69,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .poster-lower p { width: 36ch; font-size: 20px; }
   .poster-rose { left: auto; right: 0; top: 0; width: auto; height: 118%; }
   .poster .button { align-self: flex-start; min-width: 220px; }
-  .talk { grid-template-columns: 1fr minmax(0, 440px); gap: 64px; padding-block: 104px; align-items: center; }
-  .talk > * { max-width: 560px; }
+  .talk { padding-block: 40px 72px; gap: 28px; }
+  .talk-intro { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 48px; }
+  .talk-intro h2 { grid-column: 1 / -1; }
+  .talk-intro p { margin-bottom: 0; max-width: 60ch; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -98,4 +83,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .poster-lower { padding: 28px 0 20px; }
   .poster-lower p { width: 46%; font-size: 16px; line-height: 1.35; }
   .poster-rose { left: 30vw; }
+}
+
+/* Wide screens: words on the left, the live demo filling the right */
+@media (min-width: 1280px) {
+  .talk { grid-template-columns: minmax(290px, 23vw) minmax(0, 1fr); gap: clamp(40px, 4vw, 80px); align-items: center; padding-block: 64px; }
+  .talk-intro { display: block; }
+  .talk-intro h2 { font-size: clamp(43px, 3.4vw, 72px); }
+  .talk-intro p { margin: 20px 0 28px; }
 }
