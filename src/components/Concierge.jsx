@@ -3,6 +3,7 @@ import Rose from './Rose.jsx';
 import Scene from './Scenes.jsx';
 import { businesses } from '../content.js';
 import { reply } from '../agent.js';
+import { useInView } from '../useInView.js';
 
 const greet = (key) => [{ from: 'us', text: businesses[key].hello }];
 
@@ -12,8 +13,9 @@ export default function Concierge() {
   const [asked, setAsked] = useState([]);
   const [pick, setPick] = useState(null);
   const [thinking, setThinking] = useState(false);
-  const [seen, setSeen] = useState(false); // artwork waits until it's on screen
   const stage = useRef(null);
+  const seen = useInView(stage); // artwork and sample chat wait until it's on screen
+  const touched = useRef(false); // once they tap a question, stop playing by itself
   const log = useRef(null);
   const turn = useRef(0); // ignores a late reply after switching business
 
@@ -25,15 +27,14 @@ export default function Concierge() {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [messages, pick, thinking]);
 
+  // Plays the first question by itself, so people get it without tapping anything.
   useEffect(() => {
-    const watcher = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setSeen(true);
-      watcher.disconnect();
-    }, { threshold: 0.3 });
-    watcher.observe(stage.current);
-    return () => watcher.disconnect();
-  }, []);
+    if (!seen) return undefined;
+    const id = setTimeout(() => {
+      if (!touched.current) ask(business.questions[0]);
+    }, 1300);
+    return () => clearTimeout(id);
+  }, [seen, key]);
 
   async function ask(question) {
     const mine = ++turn.current;
@@ -54,8 +55,14 @@ export default function Concierge() {
     setThinking(false);
   }
 
+  function askFromTap(question) {
+    touched.current = true;
+    ask(question);
+  }
+
   function switchTo(next) {
     turn.current += 1;
+    touched.current = false;
     setKey(next);
     setMessages(greet(next));
     setAsked([]);
@@ -114,7 +121,7 @@ export default function Concierge() {
             {messages.map((m, i) => (
               <div key={i} className={`bubble ${m.from}`}>{m.text}</div>
             ))}
-            {thinking && <div className="bubble us muted">Typing…</div>}
+            {thinking && <div className="bubble us typing"><span className="sr">Typing</span><i /><i /><i /></div>}
             {pick && (
               <div className="pick">
                 <h4>{pick}</h4>
@@ -128,7 +135,7 @@ export default function Concierge() {
             <div className="muted">{left.length ? 'Ask as a client' : 'That’s the demo. Try another business, or start over.'}</div>
             <div className="chips">
               {left.map((q) => (
-                <button key={q.chip} type="button" className="chip" disabled={thinking} onClick={() => ask(q)}>{q.chip}</button>
+                <button key={q.chip} type="button" className="chip" disabled={thinking} onClick={() => askFromTap(q)}>{q.chip}</button>
               ))}
               {!left.length && <button type="button" className="chip" onClick={() => switchTo(key)}>Start over</button>}
             </div>

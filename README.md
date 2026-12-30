@@ -8,7 +8,7 @@ One-page demo site. Vite + React, no other UI dependencies.
 
 | Change this | In this file |
 | --- | --- |
-| Contact link, demo businesses, questions, answers | `src/content.js` |
+| Your phone number, demo businesses, questions, answers | `src/content.js` |
 | Where answers come from (scripted now, real agent later) | `src/agent.js` |
 | Demo looks (spa, flooring, salon) | `src/themes.css` and `src/components/Scenes.jsx` |
 | Colors and fonts | top of `src/styles.css` |

@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Goes 0 -> 1 once on load. Skips straight to 1 for people who turn motion off.
-export function useBloom(ms = 3200) {
+// Goes 0 -> 1 once, as soon as `play` is true. Skips straight to 1 for people who turn motion off.
+export function useBloom(ms = 3200, play = true) {
   const [open, setOpen] = useState(() => (still() ? 1 : 0));
 
   useEffect(() => {
-    if (still()) return undefined;
+    if (!play || still()) return undefined;
     let frame;
     const start = performance.now();
     const tick = (now) => {
@@ -17,7 +17,7 @@ export function useBloom(ms = 3200) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [ms]);
+  }, [ms, play]);
 
   return open;
 }

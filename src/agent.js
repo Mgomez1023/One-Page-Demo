@@ -14,6 +14,6 @@
 // Keep API keys in that server route. Anything in src/ ships to the browser.
 
 export async function reply(business, question) {
-  await new Promise((done) => setTimeout(done, 650)); // feels like a reply, not a page swap
+  await new Promise((done) => setTimeout(done, 1000)); // feels like a reply, not a page swap
   return { answer: question.answer, pick: question.pick };
 }

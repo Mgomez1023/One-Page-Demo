@@ -1,8 +1,20 @@
 // All the words and links you're likely to change live here.
 
-// Where "Want it on your page?" sends people.
-// Swap for a booking link, 'tel:+1...' or 'mailto:...' when you have one.
-export const contact = { label: 'Talk to Martin', href: 'https://martingomez.dev' };
+// Add your number, e.g. '(312) 555-0123', and the red section's button becomes
+// "Text Martin" with the message already written, plus a call link.
+// While it's empty the button goes to `fallback`.
+export const contact = {
+  phone: '224-247-8165',
+  message: 'Hi Martin, I saw the Rosebud demo. Can you tell me more?',
+  fallback: 'https://martingomez.dev',
+};
+
+// The three points under the button. Only keep what you'll really do.
+export const promises = [
+  { title: 'Keeps your booking tool', text: 'It sends people to the link you already use.' },
+  { title: 'Knows when to stop', text: 'Tricky questions go to you, not a guess.' },
+  { title: 'Sounds like you', text: 'Your services, your prices, your words.' },
+];
 
 // Made-up businesses for the demo. Each key also picks its look:
 // colors and fonts in themes.css, artwork in components/Scenes.jsx.
@@ -29,6 +41,12 @@ export const businesses = {
         answer: 'Yes, you can do both in one visit. I’ll line them up back to back.',
         pick: 'Lash lift + facial',
       },
+      {
+        chip: 'First time',
+        ask: 'I’ve never had a facial. What happens?',
+        answer: 'Your esthetician looks at your skin first, then picks what suits it. You just lie back. A classic facial is an easy first one.',
+        pick: 'Classic facial',
+      },
     ],
   },
   floors: {
@@ -53,6 +71,12 @@ export const businesses = {
         answer: 'I can get the details to the crew now: address, square footage and your move-in date.',
         pick: 'Rental turnover quote',
       },
+      {
+        chip: 'Pets',
+        ask: 'We have two big dogs. What holds up?',
+        answer: 'Harder woods like oak and hickory take scratches better, and a matte finish hides them. We can bring samples to you.',
+        pick: 'In-home samples',
+      },
     ],
   },
   salon: {
@@ -76,6 +100,12 @@ export const businesses = {
         ask: 'Do I need full color or just a gloss?',
         answer: 'A gloss refreshes tone and shine. Full color covers or changes it. If you’re not covering gray, start with the gloss.',
         pick: 'Gloss appointment',
+      },
+      {
+        chip: 'Short on time',
+        ask: 'I only have my lunch break. What can I get done?',
+        answer: 'A trim or a fringe tidy is the quickest thing we do. Tell me when you’re free and I’ll point you to the short slots.',
+        pick: 'Express trim',
       },
     ],
   },

@@ -29,27 +29,30 @@ function petals(open) {
   });
 }
 
-/** open: 0 = closed bud, 1 = full bloom. outline: line-drawn version. */
-export default function Rose({ open = 1, stem = true, outline = false, viewBox = '0 0 400 560', className }) {
+/**
+ * open: 0 = closed bud, 1 = full bloom.
+ * tone: 'full' = colored in, 'red' = line drawing for the deep rose background.
+ */
+export default function Rose({ open = 1, stem = true, tone = 'full', viewBox = '0 0 400 560', className }) {
   const shapes = useMemo(() => petals(clamp(open)), [open]);
-  const paper = 'var(--cream)';
-  const line = outline ? 'var(--rose)' : paper;
-  const green = { fill: outline ? paper : 'var(--ink)', stroke: outline ? 'var(--rose)' : 'var(--ink)' };
-  const bud = outline ? [paper, paper, paper] : ['#4A0C1E', '#7A1730', '#9C2A42'];
+  const drawn = tone === 'red';
+  const line = 'var(--cream)';
+  const green = drawn ? { fill: 'var(--rose)', stroke: line } : { fill: 'var(--ink)', stroke: 'var(--ink)' };
+  const bud = drawn ? ['var(--rose)', 'var(--rose)', 'var(--rose)'] : ['#4A0C1E', '#7A1730', '#9C2A42'];
 
   return (
     <svg className={className} viewBox={viewBox} aria-hidden="true">
       {stem && (
-        <g {...green} strokeWidth="2">
-          <path d="M200 230C204 330 190 420 204 556" fill="none" strokeWidth="6" strokeLinecap="round" />
+        <g {...green} strokeWidth={drawn ? 1.4 : 2}>
+          <path d="M200 230C204 330 190 420 204 556" fill="none" strokeWidth={drawn ? 3 : 6} strokeLinecap="round" />
           <path d="M198 430C160 420 120 380 104 330C160 336 194 372 198 430Z" />
           <path d="M197 480C230 474 276 440 296 392C240 394 204 426 197 480Z" />
         </g>
       )}
-      <g stroke={line} strokeWidth={outline ? 2.2 : 1.7} strokeLinejoin="round">
+      <g stroke={line} strokeWidth={drawn ? 1.4 : 1.7} strokeLinejoin="round">
         <g opacity={clamp((open - 0.06) * 8)}>
           {shapes.map((p) => (
-            <path key={p.id} d={p.d} transform={p.transform} fill={outline ? paper : p.fill} />
+            <path key={p.id} d={p.d} transform={p.transform} fill={drawn ? 'var(--rose)' : p.fill} />
           ))}
         </g>
         <g opacity={clamp(1 - (open - 0.1) * 7)}>

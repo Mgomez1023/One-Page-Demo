@@ -1,6 +1,6 @@
 import Poster from './components/Poster.jsx';
 import Concierge from './components/Concierge.jsx';
-import { contact } from './content.js';
+import Close from './components/Close.jsx';
 
 export default function App() {
   return (
@@ -8,15 +8,11 @@ export default function App() {
       <Poster />
       <main>
         <Concierge />
-        <section className="close">
-          <h2>Want it on your page?</h2>
-          <p>I’ll set it up with your services, your prices and your booking link.</p>
-          <a className="button button-light" href={contact.href}>{contact.label}</a>
-        </section>
+        <Close />
       </main>
       <footer>
         <span>Rosebud Co.</span>
-        <span>Built by Martin Gomez</span>
+        <span>Built in Chicago by <a href="https://martingomez.dev">Martin Gomez</a></span>
       </footer>
     </>
   );
