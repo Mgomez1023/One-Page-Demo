@@ -22,6 +22,8 @@ export const businesses = {
   spa: {
     chip: 'A spa',
     name: 'Linden Skin Studio',
+    // A published Agentplace agent. Add one to any business to give it a text box.
+    agentUrl: 'https://jkum3weh4glx.run.agentplace.io/',
     headline: 'Skin, unhurried.',
     line: 'Facials and lashes in a quiet room.',
     services: ['Facials', 'Lash lifts', 'Waxing'],

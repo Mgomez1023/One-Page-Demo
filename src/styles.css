@@ -15,6 +15,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.45 var(--body); }
 h1, h2, h3, h4, p { margin: 0; }
+p { text-wrap: pretty; }
 h1, h2, h3, h4, .brand { font-family: var(--display); font-weight: 400; }
 h1, h2 { letter-spacing: -0.02em; }
 h2 { font-size: clamp(42px, 6vw, 72px); line-height: 1; text-wrap: balance; }
@@ -52,7 +53,8 @@ button { font: inherit; cursor: pointer; }
   min-height: 44px; padding: 0 16px; border: 1.5px solid var(--rose); border-radius: 22px;
   background: transparent; color: var(--rose); font-size: 15px; font-weight: 600;
 }
-.chip:hover:not(:disabled), .chip[aria-pressed='true'] { background: var(--rose); color: var(--paper); }
+.chip[aria-pressed='true'] { background: var(--rose); color: var(--paper); }
+@media (hover: hover) { .chip:hover:not(:disabled) { background: var(--rose); color: var(--paper); } }
 .chip:disabled { opacity: 0.5; cursor: default; }
 
 /* Close */

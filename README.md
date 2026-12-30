@@ -9,7 +9,8 @@ One-page demo site. Vite + React, no other UI dependencies.
 | Change this | In this file |
 | --- | --- |
 | Your phone number, demo businesses, questions, answers | `src/content.js` |
-| Where answers come from (scripted now, real agent later) | `src/agent.js` |
+| Scripted sample answers | `src/agent.js` |
+| The live agent behind the spa's text box | `agentUrl` in `src/content.js`, opened by `src/liveAgent.js` |
 | Demo looks (spa, flooring, salon) | `src/themes.css` and `src/components/Scenes.jsx` |
 | Colors and fonts | top of `src/styles.css` |
 | The rose. `open` runs from 0 (bud) to 1 (bloom) | `src/components/Rose.jsx` |

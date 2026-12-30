@@ -66,8 +66,17 @@
 .stage .button:hover { filter: brightness(1.15); }
 
 .ask { display: grid; gap: 10px; padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+.own { display: flex; align-items: center; background: #fff; border: 1.5px solid var(--them); border-radius: var(--r-button); }
+.own:focus-within { outline: 3px solid var(--cta); outline-offset: 2px; }
+.own input { flex: 1; min-width: 0; height: 48px; padding: 0 8px 0 18px; border: 0; background: none; color: var(--fg); font: 16px var(--body); outline: none; }
+.own input::placeholder { color: var(--soft); opacity: 1; }
+.own button { flex: none; width: 44px; height: 44px; margin: 2px; padding: 11px; border: 0; border-radius: var(--r-button); background: var(--cta); color: var(--cta-fg); }
+.own button:disabled { background: var(--us); color: var(--soft); cursor: default; }
+.own svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Agentplace's own bar: hidden while idle, since our text box does that job */
+.agentplace-embed-dialog[data-mode='collapsed'] { opacity: 0; pointer-events: none; }
 .stage .chip { border-color: var(--them); color: var(--them); border-radius: var(--r-button); }
-.stage .chip:hover:not(:disabled) { background: var(--them); color: var(--them-fg); }
+@media (hover: hover) { .stage .chip:hover:not(:disabled) { background: var(--them); color: var(--them-fg); } }
 
 /* Desktop: the whole mini site, with the chat sitting on it */
 @media (min-width: 1000px) {

@@ -3,6 +3,7 @@ import Rose from './Rose.jsx';
 import Scene from './Scenes.jsx';
 import { businesses } from '../content.js';
 import { reply } from '../agent.js';
+import { askLive } from '../liveAgent.js';
 import { useInView } from '../useInView.js';
 
 const greet = (key) => [{ from: 'us', text: businesses[key].hello }];
@@ -13,6 +14,7 @@ export default function Concierge() {
   const [asked, setAsked] = useState([]);
   const [pick, setPick] = useState(null);
   const [thinking, setThinking] = useState(false);
+  const [draft, setDraft] = useState('');
   const stage = useRef(null);
   const seen = useInView(stage); // artwork and sample chat wait until it's on screen
   const touched = useRef(false); // once they tap a question, stop playing by itself
@@ -60,6 +62,28 @@ export default function Concierge() {
     ask(question);
   }
 
+  async function askOwn(event) {
+    event.preventDefault();
+    const text = draft.trim();
+    if (!text || thinking) return;
+    touched.current = true;
+    const mine = ++turn.current;
+    const reply = (words) => {
+      if (mine !== turn.current) return;
+      setThinking(false);
+      say({ from: 'us', text: words });
+    };
+    setDraft('');
+    setPick(null);
+    say({ from: 'them', text });
+    setThinking(true);
+    try {
+      await askLive(business.agentUrl, text, () => reply('That was the live agent. Ask it something else, or try a sample question below.'));
+    } catch {
+      reply('The live agent isn’t answering right now. The sample questions below still work.');
+    }
+  }
+
   function switchTo(next) {
     turn.current += 1;
     touched.current = false;
@@ -68,6 +92,7 @@ export default function Concierge() {
     setAsked([]);
     setPick(null);
     setThinking(false);
+    setDraft('');
   }
 
   function book() {
@@ -84,7 +109,7 @@ export default function Concierge() {
     <section className="talk" id="talk">
       <div className="talk-intro">
         <h2>Ask what your clients ask.</h2>
-        <p>Pick a business and see it in their colors. The businesses are made up and the answers are scripted.</p>
+        <p>Pick a business and see it in their colors. On the spa, type your own question and a real AI answers. The businesses are made up.</p>
         <div className="tabs" role="group" aria-label="Business">
           {Object.entries(businesses).map(([id, b]) => (
             <button key={id} type="button" className="chip" aria-pressed={id === key} onClick={() => switchTo(id)}>
@@ -132,7 +157,25 @@ export default function Concierge() {
           </div>
 
           <div className="ask">
-            <div className="muted">{left.length ? 'Ask as a client' : 'That’s the demo. Try another business, or start over.'}</div>
+            {business.agentUrl && (
+              <form className="own" onSubmit={askOwn}>
+                <label className="sr" htmlFor="own-question">Ask your own question</label>
+                <input
+                  id="own-question"
+                  value={draft}
+                  maxLength={300}
+                  autoComplete="off"
+                  enterKeyHint="send"
+                  placeholder="Ask your own question"
+                  onFocus={() => { touched.current = true; }}
+                  onChange={(event) => setDraft(event.target.value)}
+                />
+                <button type="submit" aria-label="Send" disabled={thinking || !draft.trim()}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+                </button>
+              </form>
+            )}
+            <div className="muted">{left.length ? (business.agentUrl ? 'Or try a sample' : 'Ask as a client') : 'That’s every sample. Try another business, or start over.'}</div>
             <div className="chips">
               {left.map((q) => (
                 <button key={q.chip} type="button" className="chip" disabled={thinking} onClick={() => askFromTap(q)}>{q.chip}</button>
